@@ -11,8 +11,9 @@ for both. If access fails, deliver both reports with the coverage limits and the
    country suffixes used globally, identify the audience from the site. Check the requested locale, visible copy,
    `lang`, `hreflang`, and service area. If these signals are inconclusive, use the conversation language. Disclose an
    uncertain choice in chat.
-3. Translate every heading, caption, status label, limitation, and recommendation. Use natural local phrasing and
-   diacritics. Preserve brand names, URLs, IDs, protocol values, commands, and exact quotes.
+3. Translate every heading, caption, status label, limitation, and recommendation. Use natural local phrasing. Write
+   Romanian prose without diacritics in both reports and the message for the owner. Use standard spelling for other
+   languages. Preserve brand names, URLs, IDs, protocol values, commands, and exact quotes.
 4. Inspect the public header for the site's logo. Check the image source or the organization's published logo against
    the rendered brand. Save the verified logo as a local PNG, JPEG, or WebP (at most 5 MiB and four megapixels). For an
    SVG, CSS logo, or wordmark, capture a PNG of only the rendered logo. Preserve its proportions and contrast.
@@ -86,14 +87,16 @@ and Pillow. Omit `--logo` only for the documented fallback.
 uv run <skill-dir>/scripts/report.py build <scratch>/audit.json --logo <local-raster>
 ```
 
-The helper prints two absolute paths in a new system temporary directory. Use their parent as `<output-directory>`. Keep
-the two deliverables there. Run these checks before delivery.
+The helper prints the absolute paths for the PDF and Markdown file in a new system temporary directory. Both names start
+with the site's hostname and include the audit date. For example, the Romanian sample produces
+`atelier.example-Audit-SEO-AEO-2026-10-08.pdf` and `atelier.example-Audit-SEO-AEO-2026-10-08-Tehnic.md`. Other languages
+use `-Developer.md`. Keep both files together in `<output-directory>`. Use the printed paths for these checks.
 
 ```sh
-qpdf --check <output-directory>/seo-aeo.pdf
-pdftotext -layout <output-directory>/seo-aeo.pdf -
-pdftocairo -png -r 144 <output-directory>/seo-aeo.pdf <scratch>/preview
-cat <output-directory>/developer.md
+qpdf --check <pdf-path>
+pdftotext -layout <pdf-path> -
+pdftocairo -png -r 144 <pdf-path> <scratch>/preview
+cat <markdown-path>
 ```
 
 Inspect every preview at reading size. Check the logo, typography, glyphs, spacing, score bars, contrast, and page
@@ -110,8 +113,8 @@ you could check. If no page was accessible, describe the attempt.
 
 Example for the Romanian site
 
-> Salut! Am făcut un audit SEO pentru site-ul tău și ți-am pregătit un rezumat în PDF, plus un raport tehnic pentru
-> programator.
+> Salut! Am facut un audit SEO pentru site-ul tau si ti-am pregatit un rezumat in PDF, plus un raport tehnic pentru
+> programatorul tau.
 
 Set `message` to the plain text for the owner. Keep file paths and delivery details outside the message.
 
