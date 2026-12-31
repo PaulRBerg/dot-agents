@@ -6,8 +6,7 @@ Read this before locating or validating skill installations or repairing persona
 ## Tooling
 
 The `ai-commit`, `ai-coord`, `ai-handoff`, `ai-notify`, and `ai-skillet` CLIs that the global instructions and skills
-use live in `~/projects/agent-skills/toolkit/`. Run `just toolkit::install-cli` there to install or refresh them in
-`~/.local/bin/`.
+use live in `~/skills/toolkit/`. Run `just toolkit::install-cli` there to install or refresh them in `~/.local/bin/`.
 
 To find where skills are installed, duplicated, or referenced, run `ai-skillet map` instead of manually scanning `~`. To
 validate skill metadata, run `ai-skillet doctor --root <dir>`. Read each command's `--help` first. It documents scan
@@ -26,7 +25,7 @@ independently.
 ## Repair Procedure
 
 The publish workflow installs personal skills in `~/.agents/skills` and symlinks `~/.claude/skills/<name>` to those
-installs. Edit only `~/projects/agent-skills`. Publishing overwrites installed copies.
+installs. Edit only `~/skills`. Publishing overwrites installed copies.
 
 - Verify the issue against current evidence and the catalog source. One verified occurrence is enough. Distinguish skill
   defects from transient failures and project-specific conventions. Keep corrections reusable and based on the observed
